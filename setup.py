@@ -12,4 +12,8 @@ setup(
     packages=find_packages(include=['forza_config*']),
     install_requires=['pydantic>=2,<3', 'pyyaml>=5.3', 'numpy'],
     extras_require={'test': ['pytest']},
+    data_files=[
+        ('share/ament_index/resource_index/packages', ['resource/forza_config']),
+        ('share/forza_config', ['package.xml']),
+    ],
 )

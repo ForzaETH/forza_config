@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from .yaml_io import PathLike, load_model
@@ -34,11 +36,12 @@ class CarConfig(BaseModel):
     """Steering Angle-to-Servo Offset"""
     C_d: float
     """Steering Angle-to-Servo Gain"""
-    C_acc: float
+    # Not used by the stack and not identified by any tool yet: optional, null for new cars.
+    C_acc: Optional[float] = None
     """Acceleration to Current Gain"""
-    C_dec: float
+    C_dec: Optional[float] = None
     """Deceleration to Current Gain"""
-    C_R: float
+    C_R: Optional[float] = None
     """Velocity to Current Gain"""
     C_0v: float
     """Velocity-to-erpm Offset"""

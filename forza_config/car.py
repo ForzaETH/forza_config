@@ -17,6 +17,8 @@ class CarConfig(BaseModel):
     """Distance from the center of mass to the front axle"""
     lr: float
     """Distance from the center of mass to the rear axle"""
+    length_m: Optional[float] = None
+    """Length of the car, bumper to bumper."""
     wheelbase: float
     """Wheelbase of the car"""
     width_m: float

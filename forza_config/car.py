@@ -57,6 +57,20 @@ class CarConfig(BaseModel):
     max_steering_velocity: float
     """Maximum Steering Velocity"""
 
+    # Needed for the Roboracer sim
+    track_width_m: float | None
+    """Distance between the left and right wheel centres [m]"""
+    wheel_radius_m: float | None
+    """Wheel radius [m]"""
+    speed_gain_acc: float | None
+    """Speed loop while speeding up: acceleration per m/s of speed error [1/s], up to a_max"""
+    speed_gain_dec: float | None
+    """Speed loop while slowing down: deceleration per m/s of speed error [1/s], up to -a_min"""
+    Ix: float | None
+    """Roll inertia of the whole car about its CoM, around the forward axis [kg m^2]"""
+    Iy: float | None
+    """Pitch inertia of the whole car about its CoM, around the left axis [kg m^2]"""
+
 
 def load_car_config(path: PathLike) -> CarConfig:
     """``car_model.yaml`` at ``path``."""
